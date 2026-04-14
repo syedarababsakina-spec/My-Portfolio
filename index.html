@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syeda Rabab Sakina — Frontend Developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --cream: #faf8f3;
+            --warm-white: #fff9f0;
+            --ink: #1a1209;
+            --deep: #2c1f0e;
+            --gold: #c9943a;
+            --gold-light: #e8b95a;
+            --blush: #e8d5c0;
+            --muted: #8a7560;
+            --card-bg: #ffffff;
+            --shadow: 0 8px 40px rgba(42, 28, 10, 0.10);
+            --shadow-hover: 0 20px 60px rgba(42, 28, 10, 0.18);
+            --radius: 16px;
+            --nav-h: 70px;
+            --bg-noise-opacity: 0.4;
+        }
+
+        body.dark {
+            --cream: #181410;
+            --warm-white: #1f1b16;
+            --ink: #f0ede8;
+            --deep: #e2dcd3;
+            --gold: #e5b45c;
+            --gold-light: #f3ca7a;
+            --blush: #3e3328;
+            --muted: #b7a07e;
+            --card-bg: #2a221b;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.7);
+            --bg-noise-opacity: 0.15;
+        }
+
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.2s ease;
+
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* ===== NOISE TEXTURE OVERLAY ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: var(--bg-noise-opacity);
+            transition: opacity 0.3s;
+        }
+
+        /* ===== NAVBAR ===== */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            background: transparent;
+            transition: background 0.4s, box-shadow 0.4s;
+        }
+
+        #navbar.scrolled {
+            background: rgba(250, 248, 243, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 24px rgba(42, 28, 10, 0.08);
+        }
+
+        body.dark #navbar.scrolled {
+            background: rgba(24, 20, 16, 0.96);
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+            position: relative;
+            padding-bottom: 2px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: rgba(201, 148, 58, 0.12);
+            border: 1px solid rgba(201, 148, 58, 0.3);
+            border-radius: 40px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-left: 20px;
+        }
+        .resume-icon{
+            background: rgba(201, 148, 58, 0.12);
+            border: 1px solid rgba(201, 148, 58, 0.3);
+            border-radius: 40px;
+            width: 99px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            color: var(--gold);
+            margin-left: 20px; 
+        }
+
+        .theme-toggle:hover {
+            background: var(--gold);
+            color: #fff;
+            transform: rotate(12deg);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: var(--cream);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            font-size: 1.6rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--ink);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: none;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #backToTop:hover {
+            transform: translateY(-5px);
+            background: var(--gold-light);
+        }
+
+
+        /* ===== HERO SECTION ===== */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--nav-h);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #fdf6ec 0%, #faf8f3 40%, #f5ede0 100%);
+        }
+
+        body.dark .hero-bg {
+            background: linear-gradient(135deg, #1e1914 0%, #1f1b16 40%, #2a231d 100%);
+        }
+
+        /* Floating blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: #f5c97a;
+            top: -100px;
+            right: -80px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            background: #e8c9a0;
+            bottom: 0;
+            left: -60px;
+            animation-delay: 3s;
+        }
+
+        .blob-3 {
+            width: 250px;
+            height: 250px;
+            background: #fbd099;
+            top: 50%;
+            left: 40%;
+            animation-delay: 5s;
+        }
+
+        body.dark .blob-1,
+        body.dark .blob-2,
+        body.dark .blob-3 {
+            opacity: 0.2;
+        }
+
+        @keyframes blobFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(20px, -20px) scale(1.04);
+            }
+
+            66% {
+                transform: translate(-15px, 15px) scale(0.97);
+            }
+        }
+
+        /* Decorative grid lines */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(201, 148, 58, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 148, 58, 0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            padding: 0 24px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            animation: fadeUp 0.8s 0.2s both;
+        }
+
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--gold-light);
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--ink);
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            animation: fadeUp 0.8s 0.35s both;
+        }
+
+        .hero-name em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--muted);
+            font-weight: 300;
+            margin-bottom: 32px;
+            line-height: 1.6;
+            animation: fadeUp 0.8s 0.5s both;
+        }
+
+        .hero-intro {
+            font-size: 1rem;
+            color: var(--deep);
+            opacity: 0.75;
+            max-width: 520px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+            font-weight: 300;
+            animation: fadeUp 0.8s 0.65s both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.8s 0.8s both;
+        }
+
+        .btn-primary {
+            padding: 14px 36px;
+            border-radius: 50px;
+            background: var(--gold);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(201, 148, 58, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(201, 148, 58, 0.3);
+        }
+
+        .btn-outline {
+            padding: 14px 36px;
+            border-radius: 50px;
+            background: transparent;
+            color: var(--ink);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 2px solid rgba(42, 28, 10, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            animation: fadeUp 1s 1.2s both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scaleY(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(0.7)
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== SECTION LABEL ===== */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--gold-light);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            font-size: 1rem;
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 520px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ===== DIVIDER ===== */
+        .ornament {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 64px 0;
+            opacity: 0.3;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .ornament span {
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        /* ===== ABOUT ===== */
+        #about {
+            background: var(--warm-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(201, 148, 58, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 12rem;
+            color: var(--gold);
+            opacity: 0.06;
+            position: absolute;
+            top: -30px;
+            left: 16px;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .about-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201, 148, 58, 0.1);
+            color: var(--gold);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: var(--deep);
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .highlight-item {
+            background: rgba(201, 148, 58, 0.06);
+            border-radius: 12px;
+            padding: 18px 16px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .highlight-item strong {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .highlight-item span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* ===== SKILLS ===== */
+        #skills {
+            background: var(--cream);
+        }
+
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .skill-pill {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(201, 148, 58, 0.15);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 2px 12px rgba(42, 28, 10, 0.06);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(201, 148, 58, 0.18);
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .skill-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .skill-type {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* ===== PROJECTS ===== */
+        #projects {
+            background: var(--warm-white);
+        }
+
+        .projects-header {
+            margin-bottom: 60px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(201, 148, 58, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 60%, rgba(201, 148, 58, 0.04) 100%);
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            opacity: 0.12;
+            line-height: 1;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .tech-tag {
+            background: rgba(201, 148, 58, 0.1);
+            color: var(--gold);
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-project {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 24px;
+            border-radius: 50px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 2px solid var(--ink);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        body.dark .btn-project{
+             background: transparent;
+        }
+
+        .btn-project:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .btn-project i {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-project:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ===== CONTACT ===== */
+        #contact {
+            background: var(--cream);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+       
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-detail strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .contact-detail span {
+            font-size: 1rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 44px 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(201, 148, 58, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid rgba(201, 148, 58, 0.2);
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--ink);
+            background: var(--cream);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 148, 58, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(201, 148, 58, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-send-bg{
+            background-color: #c9943a;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 148, 58, 0.4);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 16px;
+            background: rgba(201, 148, 58, 0.1);
+            border-radius: 10px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 60px 0 36px;
+            transition: background 0.3s, color 0.3s;
+            border-top: 1px solid var(--gold);
+        }
+
+
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        .footer-brand .nav-logo {
+            color: #fff9f0;
+            font-size: 1.3rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            opacity: 0.5;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--social-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--footer-text);
+            font-size: 1rem;
+            border: 1px solid var(--social-border);
+            transition: all 0.3s;
+            border: 1px solid;
+        }
+
+         .social-link:hover {
+            background: var(--gold-light);
+            color: var(--social-hover-color);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 249, 240, 0.08);
+            text-align: center;
+            font-size: 0.82rem;
+            opacity: 0.4;
+             border-top: 1px solid var(--gold-light);
+        }
+        
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+
+            .about-grid,
+            .skills-layout,
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            #navbar {
+                padding: 0 24px;
+            }
+
+            section {
+                padding: 72px 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 28px 24px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar">
+        <a href="#home" class="nav-logo">S<span>.</span>Rabab</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <div style="display: flex; align-items: center;">
+           <div class="resume-icon">
+                    <a href="./S.RababSakina.cv.pdf.pdf" target="_blank" 
+                        title="resume"><i class="fa-solid fa-download"></i>Resume</a> </div>
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+                
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="mobile-close" id="mobileClose">&times;</span>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Back to top button -->
+    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+
+
+    <!-- ===== HERO ===== -->
+    <section id="home">
+        <div class="hero-bg">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Frontend Developer</p>
+            <h1 class="hero-name">Syeda <em>Rabab</em><br>Sakina</h1>
+            <p class="hero-tagline">Building beautiful, responsive web experiences — one line of code at a time.</p>
+            <p class="hero-intro">
+                A passionate Computer Science student with a love for crafting clean, modern web interfaces and
+                exploring the ever-evolving landscape of web technologies.
+            </p>
+            <div class="hero-ctas">
+                <a href="#projects" class="btn-primary">View My Work</a>
+                <a href="#contact" class="btn-outline">Let's Connect</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+        <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-card">
+                        <span class="about-badge"><i class="fas fa-graduation-cap"></i> CS Student</span>
+                        <div class="about-text">
+                            <p>
+                                Hi! I'm Syeda Rabab Sakina — a dedicated Computer Science student with a genuine passion
+                                for frontend web development. I love turning creative ideas into beautiful, functional
+                                digital experiences.
+                            </p>
+                            <p>
+                                My journey began with curiosity about how websites work, and it has grown into a deep
+                                commitment to mastering HTML, CSS, JavaScript, and beyond. I'm always eager to explore
+                                new frameworks, tools, and best practices.
+                            </p>
+                            <p>
+                                I'm actively seeking internship opportunities where I can contribute, grow, and
+                                collaborate with talented teams to build impactful products.
+                            </p>
+                        </div>
+                        <div class="about-highlights">
+                            <div class="highlight-item"><strong>5+</strong><span>Technologies</span></div>
+                            <div class="highlight-item"><strong>3+</strong><span>Projects Built</span></div>
+                            <div class="highlight-item"><strong>∞</strong><span>Curiosity</span></div>
+                            <div class="highlight-item"><strong>100%</strong><span>Dedication</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text-side reveal" style="transition-delay:0.15s">
+                    <p class="section-label">Get to Know Me</p>
+                    <h2 class="section-title">Passionate about<br><em
+                            style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)">crafting
+                            the web</em></h2>
+                    <p class="section-sub" style="margin-bottom:24px">
+                        I believe great web development is where art meets engineering. Every pixel, every interaction,
+                        and every animation has purpose.
+                    </p>
+                    <p class="section-sub">
+                        Outside of coding, I'm constantly learning — whether it's diving into UI/UX principles,
+                        exploring design systems, or experimenting with new JavaScript libraries. My goal is to become a
+                        well-rounded full-stack developer who designs with empathy and builds with precision.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+        <div class="container">
+            <div class="skills-layout">
+                <div class="reveal">
+                    <p class="section-label">What I Know</p>
+                    <h2 class="section-title">My Tech<br><em
+                            style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)">Stack</em>
+                    </h2>
+                    <p class="section-sub" style="margin-top:16px">
+                        A curated set of technologies I've worked with and continue to grow in — from structuring pages
+                        to managing databases.
+                    </p>
+                </div>
+                <div class="skills-grid reveal" style="transition-delay:0.15s">
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                        <div>
+                            <div class="skill-name">HTML5</div>
+                            <div class="skill-type">Markup</div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                        <div>
+                            <div class="skill-name">CSS3</div>
+                            <div class="skill-type">Styling</div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fab fa-js-square"></i></div>
+                        <div>
+                            <div class="skill-name">JavaScript</div>
+                            <div class="skill-type">Programming</div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fab fa-php"></i></div>
+                        <div>
+                            <div class="skill-name">PHP</div>
+                            <div class="skill-type">Backend</div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fas fa-database"></i></div>
+                        <div>
+                            <div class="skill-name">MySQL</div>
+                            <div class="skill-type">Database</div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
+                        <div>
+                            <div class="skill-name">Bootstrap</div>
+                            <div class="skill-type">Framework</div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                        <div>
+                            <div class="skill-name">Git & GitHub</div>
+                            <div class="skill-type">Version Control</div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <div class="skill-icon"><i class="fab fa-figma"></i></div>
+                        <div>
+                            <div class="skill-name">Figma</div>
+                            <div class="skill-type">UI Design</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+        <div class="container">
+            <div class="projects-header reveal">
+                <p class="section-label">Portfolio</p>
+                <h2 class="section-title">Featured <em
+                        style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)">Projects</em>
+                </h2>
+                <p class="section-sub" style="margin-top:12px">A selection of projects that reflect my skills,
+                    curiosity, and love for building on the web.</p>
+            </div>
+            <div class="projects-grid">
+
+                <div class="project-card reveal" style="transition-delay:0.05s">
+                    <span class="project-number">01</span>
+                    <h3 class="project-title">Personal Task Manager</h3>
+                    <p class="project-desc">A clean, responsive to-do list application with CRUD operations, local
+                        storage persistence, priority tagging, and a sleek minimal UI built entirely with vanilla
+                        JavaScript.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <a href="#" class="btn-project">View Project <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="project-card reveal" style="transition-delay:0.1s">
+                    <span class="project-number">02</span>
+                    <h3 class="project-title">Student Portal System</h3>
+                    <p class="project-desc">A full-stack web application for student record management with secure
+                        login, course registration, result tracking, and an admin panel — powered by PHP and MySQL.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                    <a href="#" class="btn-project">View Project <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="project-card reveal" style="transition-delay:0.15s">
+                    <span class="project-number">03</span>
+                    <h3 class="project-title">Restaurant Landing Page</h3>
+                    <p class="project-desc">A visually rich, mobile-first restaurant website featuring an animated hero
+                        section, interactive menu gallery, reservation form, and smooth scroll experience with CSS
+                        animations.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">jQuery</span>
+                    </div>
+                    <a href="#" class="btn-project">View Project <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container">
+            <div style="text-align:center; margin-bottom:60px" class="reveal">
+                <p class="section-label" style="justify-content:center">Get In Touch</p>
+                <h2 class="section-title">Let's <em
+                        style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)">Talk</em></h2>
+                <p class="section-sub" style="margin:12px auto 0;text-align:center">
+                    I'm currently open to internship opportunities. Whether you have a project in mind or just want to
+                    say hello — my inbox is always open.
+                </p>
+            </div>
+            <div class="contact-layout">
+                <div class="reveal">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-detail">
+                            <strong>Email</strong>
+                            <span>syedarababsakina@gmail.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-detail">
+                            <strong>Phone</strong>
+                            <span>03142396080</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-detail">
+                            <strong>Location</strong>
+                            <span>Karachi, Pakistan</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="contact-detail">
+                            <strong>Status</strong>
+                            <span style="color:var(--gold);font-weight:600">Open to Internships ✓</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form reveal" style="transition-delay:0.15s">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="formName" placeholder="e.g. Ahmed Khan" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="formEmail" placeholder="you@example.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="formMsg" placeholder="Tell me about your project or opportunity..."></textarea>
+                    </div>
+                    <button class="btn-send" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle"></i> Thank you! Your message has been sent.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="#home" class="nav-logo">S<span style="color:var(--gold)">.</span>Rabab</a>
+                    <p>Frontend Developer — Karachi, Pakistan</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/syedarababsakina-spec" target="_blank" class="social-link"
+                        title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/syeda-rabab-sakina-28a307403/" target="_blank"
+                        class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:syedarababsakina@gmail.com" class="social-link" title="Email"><i
+                            class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Syeda Rabab Sakina. Crafted with <span style="color:var(--gold)">♥</span> and a lot of
+                coffee.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT / JQUERY ===== -->
+    <script>
+        // DARK MODE TOGGLE (the "toggle" requested)
+        const themeToggle = $('#themeToggle');
+        const body = $('body');
+        const icon = themeToggle.find('i');
+        if (localStorage.getItem('darkMode') === 'enabled') { body.addClass('dark'); icon.removeClass('fa-moon').addClass('fa-sun'); }
+        themeToggle.on('click', function () {
+            body.toggleClass('dark');
+            if (body.hasClass('dark')) { localStorage.setItem('darkMode', 'enabled'); icon.removeClass('fa-moon').addClass('fa-sun'); }
+            else { localStorage.setItem('darkMode', 'disabled'); icon.removeClass('fa-sun').addClass('fa-moon'); }
+        });
+
+        $(document).ready(function () {
+
+            /* ----- Sticky Navbar ----- */
+            $(window).on('scroll', function () {
+                if ($(this).scrollTop() > 60) {
+                    $('#navbar').addClass('scrolled');
+                } else {
+                    $('#navbar').removeClass('scrolled');
+                }
+            });
+
+            /* ----- Hamburger Menu ----- */
+            $('#hamburger').on('click', function () {
+                $('#mobileMenu').addClass('open');
+                $('body').css('overflow', 'hidden');
+            });
+            $('#mobileClose, #mobileMenu a').on('click', function () {
+                $('#mobileMenu').removeClass('open');
+                $('body').css('overflow', '');
+            });
+
+            /* ----- Smooth Scroll (jQuery) ----- */
+            $('a[href^="#"]').on('click', function (e) {
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    e.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 70
+                    }, 700, 'swing');
+                }
+            });
+
+            /* ----- Scroll Reveal ----- */
+            function revealOnScroll() {
+                $('.reveal').each(function () {
+                    var elementTop = $(this).offset().top;
+                    var viewBottom = $(window).scrollTop() + $(window).height();
+                    if (elementTop < viewBottom - 80) {
+                        $(this).addClass('visible');
+                    }
+                });
+            }
+            $(window).on('scroll', revealOnScroll);
+            revealOnScroll(); // run on load
+
+            /* ----- Contact Form ----- */
+            $('#sendBtn').on('click', function () {
+                var name = $('#formName').val().trim();
+                var email = $('#formEmail').val().trim();
+                var msg = $('#formMsg').val().trim();
+                if (!name || !email || !msg) {
+                    $(this).css({ background: '#e74c3c', boxShadow: '0 4px 20px rgba(231,76,60,0.3)' });
+                    $(this).html('<i class="fas fa-exclamation-circle"></i> Please fill all fields');
+                    setTimeout(() => {
+                        $(this).css({ background: '', boxShadow: '' });
+                        $(this).html('<i class="fas fa-paper-plane"></i> Send Message');
+                    }, 2000);
+                    return;
+                }
+                $(this).html('<i class="fas fa-spinner fa-spin"></i> Sending...');
+                setTimeout(() => {
+                    $('#formName, #formEmail, #formMsg').val('');
+                    $(this).html('<i class="fas fa-paper-plane"></i> Send Message');
+                    $('#formSuccess').fadeIn(400).delay(4000).fadeOut(400);
+                }, 1200);
+            });
+
+            /* ----- Active Nav Link Highlight ----- */
+            $(window).on('scroll', function () {
+                var scrollPos = $(this).scrollTop() + 80;
+                $('section').each(function () {
+                    var top = $(this).offset().top;
+                    var bottom = top + $(this).outerHeight();
+                    var id = $(this).attr('id');
+                    if (scrollPos >= top && scrollPos < bottom) {
+                        $('.nav-links a').removeClass('active').css('color', '');
+                        $('.nav-links a[href="#' + id + '"]').css('color', 'var(--gold)');
+                    }
+                });
+            });
+
+        }); // end ready
+    </script>
+
+</body>
+
+</html>
